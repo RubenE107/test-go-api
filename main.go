@@ -18,7 +18,7 @@ func main() {
 	dbURL := os.Getenv("DATABASE_URL")
 	var db *sql.DB
 	var err error
-
+//XD
 	// Intentar conectar a la base de datos si la variable existe
 	if dbURL != "" {
 		db, err = sql.Open("postgres", dbURL)
