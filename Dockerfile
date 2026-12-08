@@ -1,14 +1,17 @@
 # Etapa 1: Compilación
 FROM golang:1.22-alpine AS builder
 WORKDIR /app
-COPY go.mod ./
-# En un proyecto real con dependencias, aquí iría go.sum y go mod download
-RUN go mod download
-COPY *.go ./
-# CGO_ENABLED=0 genera un binario estático para Alpine
+
+# Copiamos todo el código fuente
+COPY . .
+
+# go mod tidy descarga las dependencias y genera el go.sum automáticamente
+RUN go mod tidy
+
+# Compilamos el binario estático
 RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o /main .
 
-# Etapa 2: Imagen final (Alpine pesa ~5MB)
+# Etapa 2: Imagen final
 FROM alpine:latest
 RUN apk --no-cache add ca-certificates tzdata
 WORKDIR /root/
