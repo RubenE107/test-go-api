@@ -23,13 +23,13 @@ func main() {
 	if dbURL != "" {
 		db, err = sql.Open("postgres", dbURL)
 		if err != nil {
-			log.Printf("⚠️ Error al preparar la conexión a BD: %v", err)
+			log.Printf("Error al preparar la conexión a BD: %v", err)
 		} else {
 			defer db.Close()
 			if err = db.Ping(); err != nil {
-				log.Printf("⚠️ No se pudo conectar a la BD (¿está lista?): %v", err)
+				log.Printf("No se pudo conectar a la BD (¿está lista?): %v", err)
 			} else {
-				log.Println("✅ Conectado a PostgreSQL exitosamente")
+				log.Println("Conectado a PostgreSQL exitosamente")
 			}
 		}
 	}
@@ -44,9 +44,9 @@ func main() {
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		status := "¡Hola desde tu backend en Go en Atlas!"
 		if db != nil {
-			status += "\n\n✅ Conectado a la base de datos."
+			status += "\n\nConectado a la base de datos."
 		} else {
-			status += "\n\n⚠️ Sin base de datos configurada."
+			status += "\n\nSin base de datos configurada."
 		}
 		w.Write([]byte(status))
 	})
